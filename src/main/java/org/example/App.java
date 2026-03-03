@@ -21,7 +21,6 @@ public class App
     public static void main( String[] args )
     {
         ActorSystem<String> actorSystem = ActorSystem.create( ManagerBehavior.create(),"BigPrimes");
-        Actors
         actorSystem.tell("start");
 
     }
