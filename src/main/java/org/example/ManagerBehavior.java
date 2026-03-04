@@ -56,6 +56,7 @@ public class ManagerBehavior extends AbstractBehavior<ManagerBehavior.Command> {
                         for (int i = 0; i < 10; i++) {
                             ActorRef<WorkerBehavior.Command> workerBehavior = getContext().spawn(WorkerBehavior.create(),"worker"+i);
                             workerBehavior.tell(new WorkerBehavior.Command("start",getContext().getSelf()));
+                            workerBehavior.tell(new WorkerBehavior.Command("start",getContext().getSelf()));
                         }
                     }
                     return this;
