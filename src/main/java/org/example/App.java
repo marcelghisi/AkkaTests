@@ -20,8 +20,8 @@ public class App
 
     public static void main( String[] args )
     {
-        ActorSystem<String> actorSystem = ActorSystem.create( ManagerBehavior.create(),"BigPrimes");
-        actorSystem.tell("start");
+        ActorSystem<ManagerBehavior.Command> actorSystem = ActorSystem.create( ManagerBehavior.create(),"BigPrimes");
+        actorSystem.tell(new ManagerBehavior.InstructionCommand("start"));
 
     }
 }

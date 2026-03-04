@@ -18,16 +18,16 @@ public class WorkerBehavior extends AbstractBehavior<WorkerBehavior.Command> {
 
         private static final long serialVersionUID = 1L;
         private final String message;
-        private final ActorRef<String> sender;
+        private final ActorRef<ManagerBehavior.Command> sender;
 
-        public Command(String message, ActorRef<String> sender) {
+        public Command(String message, ActorRef<ManagerBehavior.Command> sender) {
             this.message = message;
             this.sender = sender;
         }
         public String getMessage() {
             return message;
         }
-        public ActorRef<String> getSender() {
+        public ActorRef<ManagerBehavior.Command> getSender() {
             return sender;
         }
         @Override
@@ -53,7 +53,7 @@ public class WorkerBehavior extends AbstractBehavior<WorkerBehavior.Command> {
                 .onAnyMessage(command->{
                   if (command.getMessage().equals("start")){
                       BigInteger bigInteger = new BigInteger(2000,new Random());
-                      System.out.println(bigInteger.nextProbablePrime());
+                      command.getSender().tell(new ManagerBehavior.CommandResult(bigInteger.nextProbablePrime()));
                       return this;
                   }
                   return this;
